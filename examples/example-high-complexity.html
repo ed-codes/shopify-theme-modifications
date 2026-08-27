@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theme Modifications — Impact v4.3.2</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6; color: #1a1a1a; max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem;
+  }
+  h1 { font-size: 1.8rem; margin-bottom: 0.25rem; }
+  .subtitle { color: #666; font-size: 0.95rem; margin-bottom: 0.5rem; }
+  .intro { color: #444; font-size: 0.95rem; margin-bottom: 1.5rem; border-left: 3px solid #ddd; padding-left: 1rem; }
+  h2 { font-size: 1.4rem; margin-top: 2.5rem; padding-bottom: 0.4rem; border-bottom: 2px solid #e5e5e5; }
+  h3 { font-size: 1.1rem; margin-top: 1.2rem; color: #333; }
+  h4 { font-size: 0.95rem; margin-top: 1rem; color: #555; }
+  p { margin: 0.5rem 0; }
+  hr { border: none; border-top: 1px solid #e5e5e5; margin: 2rem 0; }
+  .description { color: #444; margin: 0.75rem 0; }
+  .description p { margin: 0.4rem 0; }
+  .files-changed { margin: 0.75rem 0; padding-left: 1.25rem; }
+  .files-changed li { margin: 0.25rem 0; font-size: 0.9rem; }
+  .files-changed code { background: #f5f5f5; padding: 0.15rem 0.4rem; border-radius: 3px; font-size: 0.85rem; }
+  .badge { display: inline-block; font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 3px; margin-left: 0.4rem; }
+  .badge-new { background: #e6f4ea; color: #1a7f37; }
+  .badge-modified { background: #fff3e0; color: #b45309; }
+  .badge-unused { background: #fce4ec; color: #c62828; }
+  .badge-ai { background: #e8eaf6; color: #3949ab; }
+  .badge-app { background: #f3e5f5; color: #7b1fa2; }
+  details { margin: 0.75rem 0; }
+  summary {
+    cursor: pointer; font-size: 0.9rem; font-weight: 600; color: #0969da;
+    padding: 0.4rem 0; user-select: none;
+  }
+  summary:hover { color: #0550ae; }
+  pre {
+    background: #f6f8fa; border: 1px solid #e5e5e5; border-radius: 4px;
+    padding: 1rem; overflow-x: auto; font-size: 0.82rem; line-height: 1.5; margin: 0.5rem 0;
+  }
+  code { font-family: "SF Mono", Consolas, "Liberation Mono", Menlo, monospace; }
+  .line-ref { color: #666; font-size: 0.82rem; font-style: italic; margin-bottom: 0.25rem; }
+  .note { background: #fffde7; border-left: 3px solid #f9a825; padding: 0.6rem 1rem; margin: 0.75rem 0; font-size: 0.9rem; color: #555; }
+  .app-list { margin: 0.5rem 0 0.5rem 1.25rem; }
+  .app-list li { margin: 0.2rem 0; font-size: 0.9rem; }
+  .section-category { font-size: 1.5rem; margin-top: 3rem; padding-bottom: 0.4rem; border-bottom: 3px solid #333; }
+  .complexity { margin: 1.5rem 0; padding: 1.25rem; border-radius: 6px; }
+  .complexity-low { background: #e6f4ea; border: 1px solid #a3d9a5; }
+  .complexity-medium { background: #fff3e0; border: 1px solid #ffcc80; }
+  .complexity-high { background: #fce4ec; border: 1px solid #ef9a9a; }
+  .complexity h3 { margin-top: 0; }
+  .complexity p { margin: 0.4rem 0; }
+  .stars { font-size: 1.3rem; letter-spacing: 2px; }
+  .recommendation { margin-top: 0.75rem; padding: 0.75rem 1rem; background: #fff; border-radius: 4px; border: 1px solid #ef9a9a; }
+  .recommendation a { color: #c62828; font-weight: 600; }
+  .notes-section { margin-top: 3rem; }
+  .notes-section ul { margin: 0.5rem 0 0.5rem 1.25rem; }
+  .notes-section li { margin: 0.4rem 0; font-size: 0.9rem; color: #555; }
+  .toc { background: #f6f8fa; border: 1px solid #e5e5e5; border-radius: 6px; padding: 1rem 1.5rem; margin: 1.5rem 0; }
+  .toc h2 { margin-top: 0; border-bottom: none; font-size: 1.1rem; }
+  .toc ol { padding-left: 1.25rem; }
+  .toc li { margin: 0.3rem 0; font-size: 0.92rem; }
+  .toc ul { margin: 0.2rem 0 0.2rem 1.25rem; }
+  .toc a { color: #0969da; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<h1>Theme Modifications</h1>
+<p>Theme: Impact v4.3.2</p>
+<p class="intro">
+  This document lists every code modification found in your theme compared to the
+  original version. Use it to decide which modifications to keep when updating your
+  theme, and to copy the code across to the new version.
+</p>
+
+<div class="complexity complexity-high">
+  <h3>Modification complexity: <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span> 4/5</h3>
+  <p>This theme has substantial custom work spread across most of the core template files,
+  plus custom features built from scratch in Liquid, CSS and JavaScript, AI-generated blocks,
+  Section Store sections, and multiple app integrations.</p>
+  <div class="recommendation">
+    <p>We recommend hiring a Shopify developer to migrate these changes to your new theme. <br>
+    <a href="https://www.storetasker.com/?ref=alioned" target="_blank">Find a vetted Shopify expert on Storetasker &rarr;</a></p>
+  </div>
+</div>
+
+<div class="toc">
+<h2>Contents</h2>
+<ol>
+  <li><a href="#apps">Third-party App Integrations</a>
+    <ul>
+      <li><a href="#app-judgeme">Judge.me (product reviews)</a></li>
+      <li><a href="#app-pandectes">Pandectes (cookie consent)</a></li>
+      <li><a href="#app-instafeed">Instafeed (Instagram feed)</a></li>
+    </ul>
+  </li>
+  <li><a href="#sections">Custom Sections</a>
+    <ul>
+      <li><a href="#sec-ai-richtext">Rich text with H2 (AI-generated)</a></li>
+      <li><a href="#sec-ai-subcollections">Sub-collections pills (AI-generated)</a></li>
+      <li><a href="#sec-ss-announcement">SS - Announcement Slider (Section Store)</a></li>
+      <li><a href="#sec-unused">Slideshow with H1 (unused)</a></li>
+    </ul>
+  </li>
+  <li><a href="#editor-code">Custom Code via Theme Editor</a></li>
+  <li><a href="#mods">Code Modifications</a>
+    <ul>
+      <li><a href="#mod-slider">Product card image slider</a></li>
+      <li><a href="#mod-getlook">"Complete the look" product recommendations</a></li>
+      <li><a href="#mod-delivery">Delivery cut-off message</a></li>
+      <li><a href="#mod-cartdrawer">Cart drawer changes</a></li>
+    </ul>
+  </li>
+  <li><a href="#notes">Notes</a></li>
+</ol>
+</div>
+
+<!-- 1. THIRD-PARTY APPS -->
+
+<h2 class="section-category" id="apps">Third-party App Integrations</h2>
+<p class="description">These files were added automatically by Shopify apps, not by a developer.
+Most apps will reinstall their files automatically when you activate them on a new theme version.
+If you uninstall an app, its leftover files may need to be cleaned up manually.</p>
+
+<hr>
+<h3 id="app-judgeme">Judge.me (product reviews)</h3>
+<div class="description">
+  <p>Judge.me adds product review widgets to your store, letting customers leave star ratings and written reviews on products they've purchased.</p>
+  <p>The app automatically injects review badges into your product cards and a full reviews section on product pages.</p>
+</div>
+<ul class="app-list">
+  <li><code>snippets/judgeme_widgets.liquid</code></li>
+  <li><code>snippets/judgeme_all_reviews.liquid</code></li>
+  <li><code>templates/page.judgeme_all_reviews.liquid</code></li>
+</ul>
+
+<hr>
+<h3 id="app-pandectes">Pandectes GDPR Compliance (cookie consent)</h3>
+<div class="description">
+  <p>Shows the cookie consent banner required for GDPR/privacy law compliance, and blocks tracking scripts until a customer accepts cookies.</p>
+</div>
+<ul class="app-list">
+  <li><code>snippets/pandectes-rules.liquid</code></li>
+  <li><code>assets/pandectes-rules.min.js</code></li>
+  <li><code>assets/pandectes-settings.json</code></li>
+  <li><code>assets/pandectes-logo.png</code></li>
+  <li><code>assets/pandectes-reopen-logo.png</code></li>
+</ul>
+
+<hr>
+<h3 id="app-instafeed">Instafeed (Instagram feed)</h3>
+<div class="description">
+  <p>Displays your Instagram photos on your store, typically on the homepage or a dedicated page.</p>
+</div>
+<ul class="app-list">
+  <li><code>sections/instafeed.liquid</code></li>
+</ul>
+
+<!-- 2. CUSTOM SECTIONS -->
+
+<h2 class="section-category" id="sections">Custom Sections</h2>
+<div class="description">
+  <p>New sections added to the theme that don't exist in the original. These are standalone
+  components that can be placed on any page through the theme editor.</p>
+  <p>To migrate a custom section to a new theme, copy the file into the new theme's
+  <code>sections/</code> folder. It will then appear in the theme editor.</p>
+</div>
+
+<hr>
+<h3 id="sec-ai-richtext">Rich text with H2 <span class="badge badge-ai">AI-generated</span></h3>
+<div class="description">
+  <p>A rich text section similar to the theme's built-in one, but the heading always uses a proper H2 tag for better SEO.</p>
+  <p>This was generated using Shopify's AI section builder. It's used on the main collection page and the parent collection template.</p>
+</div>
+<p class="description"><strong>Used on:</strong> collection.json, collection.parent-collection.json</p>
+<details>
+  <summary>blocks/ai_gen_block_343f1d0.liquid &mdash; full file (303 lines)</summary>
+  <pre><code>{%- doc -%}
+  @prompt A rich text block with a subheading in plain text...
+{%- enddoc -%}
+
+{%- comment -%} Full block code would appear here {%- endcomment -%}
+&lt;div class=&quot;section--padding&quot;&gt;
+  &lt;div class=&quot;rich-text__wrapper&quot;&gt;
+    &lt;h2 class=&quot;{{ block.settings.heading_tag }}&quot;&gt;
+      {{ block.settings.heading }}
+    &lt;/h2&gt;
+    {{ block.settings.richtext }}
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+</details>
+
+<hr>
+<h3 id="sec-ai-subcollections">Sub-collections pills <span class="badge badge-ai">AI-generated</span></h3>
+<div class="description">
+  <p>Shows a row of pill-shaped links to related sub-collections at the top of a collection page. For example, on the "Earrings" page, it might show pills for "Studs", "Hoops", "Drops" etc.</p>
+  <p>The sub-collections are pulled automatically from a metafield on the collection, or can be entered manually in the theme editor with up to 10 links.</p>
+</div>
+<p class="description"><strong>Used on:</strong> collection.earrings.json, collection.parent-collection.json, collection.silver-bangles.json, collection.all-pendants.json</p>
+<details>
+  <summary>blocks/ai_gen_block_47ec6c9.liquid &mdash; full file (286 lines)</summary>
+  <pre><code>{%- comment -%} Full block code would appear here {%- endcomment -%}
+{% assign sub_collections = collection.metafields.custom.sub_collections.value %}
+{% if sub_collections and sub_collections.size &gt; 0 %}
+  {% case block.settings.sort %}
+    {% when 'alpha_asc' %}
+      {% assign sub_collections = sub_collections | sort: 'title' %}
+  {% endcase %}
+{% endif %}</code></pre>
+</details>
+
+<hr>
+<h3 id="sec-ss-announcement">SS - Announcement Slider <span class="badge badge-app">Section Store</span></h3>
+<div class="description">
+  <p>A rotating announcement bar that cycles through short promotional messages at the top of every page. Installed from the Section Store app.</p>
+</div>
+<p class="description"><strong>Used on:</strong> header-group.json (active on every page)</p>
+<details>
+  <summary>sections/ss-announcement-bar-slider.liquid &mdash; full file</summary>
+  <pre><code>{%- comment -%} Section Store section code would appear here {%- endcomment -%}</code></pre>
+</details>
+
+<hr>
+<h3 id="sec-unused">Slideshow with H1 <span class="badge badge-unused">not currently used</span></h3>
+<div class="description">
+  <p>A homepage slideshow section similar to the built-in one, but the first slide's heading renders as a real H1 tag for SEO. This section is not currently placed on any page.</p>
+</div>
+<p class="description"><strong>Used on:</strong> <span class="badge badge-unused">not currently used</span> &mdash; not referenced by any template</p>
+<details>
+  <summary>sections/slideshow-with-h1.liquid &mdash; full file (537 lines)</summary>
+  <pre><code>{%- comment -%} Full section code would appear here {%- endcomment -%}</code></pre>
+</details>
+
+<!-- 3. CUSTOM CODE VIA THEME EDITOR -->
+
+<h2 class="section-category" id="editor-code">Custom Code via Theme Editor</h2>
+<div class="description">
+  <p>Code entered through the theme editor's custom code blocks (custom Liquid,
+  custom HTML, or custom CSS).</p>
+  <p>This code lives inside the theme settings, not in theme files. It will need to
+  be re-entered in the theme editor after updating your theme.</p>
+</div>
+
+<hr>
+<h3>Breadcrumb navigation (collection pages)</h3>
+<div class="description">
+  <p>A breadcrumb trail showing "Home &rsaquo; Collection name" at the top of certain collection pages, helping customers navigate back through the site hierarchy.</p>
+  <p>This appears on the "Default image" and "Christmas gift ideas" collection templates as a custom Liquid block.</p>
+</div>
+<details>
+  <summary>Custom Liquid block &mdash; used in collection.default-image.json and collection.christmas-gift-ideas.json</summary>
+  <pre><code>{% unless template == 'index' or template == 'cart' %}
+  &lt;nav class=&quot;breadcrumb&quot; role=&quot;navigation&quot; aria-label=&quot;breadcrumbs&quot;&gt;
+    &lt;a href=&quot;/&quot; title=&quot;Home&quot;&gt;Home&lt;/a&gt;
+    {% if template contains 'product' %}
+      {% if collection.url %}
+        &lt;span aria-hidden=&quot;true&quot;&gt;&amp;rsaquo;&lt;/span&gt;
+        {{ collection.title | link_to: collection.url }}
+      {% endif %}
+      &lt;span aria-hidden=&quot;true&quot;&gt;&amp;rsaquo;&lt;/span&gt;
+      &lt;span&gt;{{ product.title }}&lt;/span&gt;
+    {% elsif template contains 'collection' and collection.handle %}
+      &lt;span aria-hidden=&quot;true&quot;&gt;&amp;rsaquo;&lt;/span&gt;
+      &lt;span&gt;{{ collection.title }}&lt;/span&gt;
+    {% endif %}
+  &lt;/nav&gt;
+{% endunless %}</code></pre>
+</details>
+
+<hr>
+<h3>Contact page heading</h3>
+<div class="description">
+  <p>Adds a "Contact Us" heading at the top of the contact page. The default contact template doesn't include a visible heading, so this was added manually.</p>
+</div>
+<details>
+  <summary>Custom Liquid block &mdash; used in page.contact.json</summary>
+  <pre><code>&lt;h1 class=&quot;h1 hyphenate&quot;&gt;Contact Us&lt;/h1&gt;</code></pre>
+</details>
+
+<!-- 4. CODE MODIFICATIONS -->
+
+<h2 class="section-category" id="mods">Code Modifications</h2>
+<div class="description">
+  <p>These are changes made directly to the theme's code files. Unlike custom sections
+  (which are standalone files you can copy), these modifications are woven into existing
+  theme files and need to be carefully re-applied to the new theme version.</p>
+</div>
+
+<hr>
+<h2 id="mod-slider">Product card image slider</h2>
+<div class="description">
+  <p>This changes the product cards on collection pages to show all product images as a slideshow that customers can swipe through, instead of just showing the main image with a second image on hover.</p>
+  <p>Small arrow buttons appear on the left and right of the product card when a customer hovers over it. This makes it easier to browse product photos without opening each product page.</p>
+  <p>The feature can be turned on or off using a "Show images as slider" checkbox in the theme editor under the collection page settings.</p>
+</div>
+
+<h4>Files changed</h4>
+<ul class="files-changed">
+  <li><code>snippets/product-card.liquid</code> <span class="badge badge-modified">modified</span></li>
+  <li><code>sections/main-collection.liquid</code> <span class="badge badge-modified">modified</span></li>
+  <li><code>assets/theme.css</code> <span class="badge badge-modified">modified</span></li>
+  <li><code>assets/theme.js.liquid</code> <span class="badge badge-modified">modified</span></li>
+  <li><code>layout/theme.liquid</code> <span class="badge badge-modified">modified</span></li>
+</ul>
+
+<details>
+  <summary>snippets/product-card.liquid &mdash; Lines 66-85 (slider branch added)</summary>
+  <pre><code>{%- if product.media.size &gt; 0 -%}
+  &lt;div class=&quot;product-card__figure&quot;&gt;
+    &lt;a class=&quot;full-image-link&quot; href=&quot;{{ product.url }}&quot; data-instant&gt; &lt;/a&gt;
+      {%- if section.settings.show_slider -%}
+        &lt;div class=&quot;product-card__images slider&quot;&gt;
+          {%- for media in product.media -%}
+            {{- media | image_url: width: media.width | image_tag: loading: 'lazy', sizes: sizes, widths: '200,300,...', class: image_classes -}}
+          {%- endfor -%}
+        &lt;/div&gt;
+      {%- else -%}
+        &lt;a href=&quot;{{ product.url }}&quot; data-instant&gt;</code></pre>
+</details>
+
+<details>
+  <summary>sections/main-collection.liquid &mdash; Lines 622-630 (new setting)</summary>
+  <pre><code>{
+  &quot;type&quot;: &quot;checkbox&quot;,
+  &quot;id&quot;: &quot;show_slider&quot;,
+  &quot;label&quot;: &quot;Show images as slider&quot;,
+  &quot;default&quot;: false
+}</code></pre>
+</details>
+
+<details>
+  <summary>assets/theme.js.liquid &mdash; Lines 4306-4348 (slider initialization)</summary>
+  <pre><code>function slickSlide(){
+    if($('product-card .slider.slick-initialized').length == 0){
+       $('product-card .slider').slick({
+            dots: false,
+            prevArrow: '&lt;button type=&quot;button&quot; class=&quot;slick-prev&quot;&gt;...&lt;/button&gt;',
+            nextArrow: '&lt;button type=&quot;button&quot; class=&quot;slick-next&quot;&gt;...&lt;/button&gt;',
+            infinite: true,
+            speed: 300,
+            slidesToShow: 1,
+            adaptiveHeight: true
+      });
+    }
+}
+$(document).ready(function(){ slickSlide(); });</code></pre>
+</details>
+
+<hr>
+<h2 id="mod-getlook">"Complete the look" product recommendations</h2>
+<div class="description">
+  <p>This shows a "Complete the look" button on product pages whenever a product has complementary items set up. The button appears as a pill shape showing small circular previews of the recommended products.</p>
+  <p>When a customer clicks the button, a panel slides in from the right showing the recommended products. Each product has its own size/colour picker and "Add to cart" button, so customers can add complementary items without leaving the page.</p>
+  <p>The panel automatically closes when an item is added to the cart. The heading text and card colours can be changed in the theme editor under the product page settings.</p>
+</div>
+
+<h4>Files changed</h4>
+<ul class="files-changed">
+  <li><code>sections/main-product.liquid</code> <span class="badge badge-modified">modified</span></li>
+  <li><code>snippets/product-info.liquid</code> <span class="badge badge-modified">modified</span></li>
+  <li><code>snippets/custom-product-card.liquid</code> <span class="badge badge-new">new file</span></li>
+  <li><code>snippets/icon-close.liquid</code> <span class="badge badge-new">new file</span></li>
+  <li><code>snippets/icon-right-arrow.liquid</code> <span class="badge badge-new">new file</span></li>
+  <li><code>assets/theme.js.liquid</code> <span class="badge badge-modified">modified</span></li>
+</ul>
+
+<details>
+  <summary>sections/main-product.liquid &mdash; Lines 42-95 (CSS for the modal panel)</summary>
+  <pre><code>.get-the-look_get-the-look__xPNpc {
+  display: flex; flex-direction: row; justify-content: space-between;
+  margin: 30px 0; padding: 10px 20px; border: .1rem solid #ebebeb;
+  border-radius: 100rem; align-items: center; width: 100%; background: transparent;
+}
+.model-people_also_bought_product {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 10000; opacity: 0; visibility: hidden; transition: .3s;
+}</code></pre>
+</details>
+
+<details>
+  <summary>snippets/icon-close.liquid &mdash; full file (new, 4 lines)</summary>
+  <pre><code>&lt;svg fill=&quot;none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;56&quot; height=&quot;56&quot; viewBox=&quot;0 0 56 56&quot;&gt;
+  &lt;circle cx=&quot;28&quot; cy=&quot;28&quot; r=&quot;28&quot; fill=&quot;#252627&quot; fill-opacity=&quot;0.12&quot;/&gt;
+  &lt;circle cx=&quot;28&quot; cy=&quot;28&quot; r=&quot;27&quot; fill=&quot;#fff&quot;/&gt;
+  &lt;path d=&quot;m22.344 22.343 11.313 11.314m-11.313 0 11.313-11.313&quot; stroke=&quot;#252627&quot; stroke-width=&quot;2&quot;/&gt;
+&lt;/svg&gt;</code></pre>
+</details>
+
+<hr>
+<h2 id="mod-delivery">Delivery cut-off message</h2>
+<div class="description">
+  <p>Adds a delivery cut-off message to product pages that changes based on the time of day. Before the cut-off time, customers see a message like "Order before 1pm for same-day dispatch." After the cut-off, they see an alternative message.</p>
+  <p>The message text and an optional icon can be configured in the theme editor under the product page settings.</p>
+</div>
+
+<h4>Files changed</h4>
+<ul class="files-changed">
+  <li><code>snippets/product-info.liquid</code> <span class="badge badge-modified">modified</span></li>
+  <li><code>sections/main-product.liquid</code> <span class="badge badge-modified">modified</span></li>
+  <li><code>assets/theme.css</code> <span class="badge badge-modified">modified</span></li>
+</ul>
+
+<div class="note">
+  <strong>Potential issue:</strong> The settings labels say "Before 1pm" and "After 1pm", but the code actually checks whether the current hour is before 10am. This means the message switches over at 10am, not 1pm as the labels suggest. There's also a leftover <code>console.log</code> statement that prints the current date/time to the browser console.
+</div>
+
+<details>
+  <summary>snippets/product-info.liquid &mdash; Lines 252-269 (delivery message block)</summary>
+  <pre><code>{% when 'delivery_message' %}
+  {% if block.settings.enable_delivery_message %}
+    {% if block.settings.before_1pm_text != blank or block.settings.after_1pm_text != blank %}
+      &lt;div class=&quot;product-info__shipping-text&quot;&gt;
+        {% if block.settings.ship_icon != blank %}
+          &lt;img src=&quot;{{ block.settings.ship_icon | image_url: width: block.settings.ship_icon.width }}&quot;&gt;
+        {% endif %}
+        {%- assign current_hour = 'now' | date: &quot;%H&quot; | plus: 0 -%}
+        &lt;script&gt;console.log({{ &quot;now&quot; | date: &quot;%Y-%m-%d %H:%M&quot; | json}})&lt;/script&gt;
+        {%- if current_hour &lt; 10 -%}
+          &lt;p&gt;{{ block.settings.before_1pm_text }}&lt;/p&gt;
+        {%- else -%}
+          &lt;p&gt;{{ block.settings.after_1pm_text }}&lt;/p&gt;
+        {%- endif -%}
+      &lt;/div&gt;
+    {% endif %}
+  {% endif %}</code></pre>
+</details>
+
+<hr>
+<h2 id="mod-cartdrawer">Cart drawer changes</h2>
+<div class="description">
+  <p>Two changes were made to the cart drawer (the sliding panel that appears when a customer adds something to their cart).</p>
+  <p>First, the "You may also like" product recommendations now pull from a specific collection instead of a manually chosen list of products. This makes it easier to keep recommendations up to date as your catalogue changes.</p>
+  <p>Second, a row of up to three trust badge images (such as secure checkout, free shipping, or money-back guarantee icons) was added below the checkout button, along with payment method icons.</p>
+</div>
+
+<h4>Files changed</h4>
+<ul class="files-changed">
+  <li><code>sections/cart-drawer.liquid</code> <span class="badge badge-modified">modified</span></li>
+  <li><code>assets/theme.css</code> <span class="badge badge-modified">modified</span></li>
+</ul>
+
+<div class="note">
+  <strong>Typo in code:</strong> The CSS class names are spelled <code>trust-badhe-first</code>, <code>trust-badhe-second</code>, <code>trust-badhe-third</code> instead of "badge". This typo appears in both the Liquid template and the CSS, so it works correctly despite the misspelling &mdash; but it's worth fixing if you're migrating the code.
+</div>
+
+<details>
+  <summary>sections/cart-drawer.liquid &mdash; Lines 1-7 (collection-based recommendations)</summary>
+  <pre><code>{%- if section.settings.recommendations_collection != blank -%}
+  {%- assign collection_handle = section.settings.recommendations_collection -%}
+  {%- assign collection = collections[collection_handle] -%}
+  {%- assign products = collection.products | limit: section.settings.products.count -%}
+{%- else -%}
+  {%- assign products = section.settings.products -%}
+{%- endif -%}</code></pre>
+</details>
+
+<details>
+  <summary>sections/cart-drawer.liquid &mdash; Lines 170-193 (trust badges)</summary>
+  <pre><code>&lt;div class=&quot;trust-badges&quot;&gt;
+  {% if section.settings.image1 != blank %}
+  &lt;div class=&quot;trust-badhe-first&quot;&gt;
+   &lt;img src=&quot;{{ section.settings.image1 | image_url: width: section.settings.image1.width }}&quot;&gt;
+  &lt;/div&gt;
+  {% endif %}
+  {% if section.settings.image2 != blank %}
+  &lt;div class=&quot;trust-badhe-second&quot;&gt;
+   &lt;img src=&quot;{{ section.settings.image2 | image_url: width: section.settings.image2.width }}&quot;&gt;
+  &lt;/div&gt;
+  {% endif %}
+&lt;/div&gt;</code></pre>
+</details>
+
+<!-- 5. NOTES -->
+
+<div class="notes-section">
+  <h2 class="section-category" id="notes">Notes</h2>
+  <ul>
+    <li><strong>CDN path noise excluded:</strong> <code>assets/apps.js</code>, <code>assets/sections.js</code>, and <code>assets/country-flags.css</code> showed differences, but these were only Shopify's automatic CDN path changes when the theme was duplicated &mdash; not real code changes.</li>
+    <li><strong>Theme editor settings excluded:</strong> <code>config/settings_data.json</code>, all <code>templates/*.json</code> files, and the section group files were checked but intentionally left out. These are store settings that carry over automatically when you set up the new theme.</li>
+    <li><strong>Deleted template:</strong> <code>templates/product.pre-order.json</code> exists in the original theme but was removed from the live theme. This was likely intentional and doesn't need any action.</li>
+    <li><strong>Duplicate breadcrumbs:</strong> The theme has two different breadcrumb systems &mdash; the SearchA Studio section (used on most pages) and a hand-written Custom Liquid block (used on two collection pages). Consider standardising on one when updating.</li>
+    <li><strong>External libraries:</strong> jQuery and Slick Carousel are loaded from public CDNs in the layout file. Make sure these script tags are carried over to the new theme, or the product card slider and media-with-text slider will stop working.</li>
+  </ul>
+</div>
+
+</body>
+</html>

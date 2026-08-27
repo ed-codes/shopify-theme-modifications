@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theme Modifications — Dawn v15.2.0</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6; color: #1a1a1a; max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem;
+  }
+  h1 { font-size: 1.8rem; margin-bottom: 0.25rem; }
+  .subtitle { color: #666; font-size: 0.95rem; margin-bottom: 0.5rem; }
+  .intro { color: #444; font-size: 0.95rem; margin-bottom: 1.5rem; border-left: 3px solid #ddd; padding-left: 1rem; }
+  h2 { font-size: 1.4rem; margin-top: 2.5rem; padding-bottom: 0.4rem; border-bottom: 2px solid #e5e5e5; }
+  h3 { font-size: 1.1rem; margin-top: 1.2rem; color: #333; }
+  h4 { font-size: 0.95rem; margin-top: 1rem; color: #555; }
+  p { margin: 0.5rem 0; }
+  hr { border: none; border-top: 1px solid #e5e5e5; margin: 2rem 0; }
+  .description { color: #444; margin: 0.75rem 0; }
+  .description p { margin: 0.4rem 0; }
+  .files-changed { margin: 0.75rem 0; padding-left: 1.25rem; }
+  .files-changed li { margin: 0.25rem 0; font-size: 0.9rem; }
+  .files-changed code { background: #f5f5f5; padding: 0.15rem 0.4rem; border-radius: 3px; font-size: 0.85rem; }
+  .badge { display: inline-block; font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 3px; margin-left: 0.4rem; }
+  .badge-new { background: #e6f4ea; color: #1a7f37; }
+  .badge-modified { background: #fff3e0; color: #b45309; }
+  .badge-unused { background: #fce4ec; color: #c62828; }
+  .badge-ai { background: #e8eaf6; color: #3949ab; }
+  .badge-app { background: #f3e5f5; color: #7b1fa2; }
+  details { margin: 0.75rem 0; }
+  summary {
+    cursor: pointer; font-size: 0.9rem; font-weight: 600; color: #0969da;
+    padding: 0.4rem 0; user-select: none;
+  }
+  summary:hover { color: #0550ae; }
+  pre {
+    background: #f6f8fa; border: 1px solid #e5e5e5; border-radius: 4px;
+    padding: 1rem; overflow-x: auto; font-size: 0.82rem; line-height: 1.5; margin: 0.5rem 0;
+  }
+  code { font-family: "SF Mono", Consolas, "Liberation Mono", Menlo, monospace; }
+  .line-ref { color: #666; font-size: 0.82rem; font-style: italic; margin-bottom: 0.25rem; }
+  .note { background: #fffde7; border-left: 3px solid #f9a825; padding: 0.6rem 1rem; margin: 0.75rem 0; font-size: 0.9rem; color: #555; }
+  .app-list { margin: 0.5rem 0 0.5rem 1.25rem; }
+  .app-list li { margin: 0.2rem 0; font-size: 0.9rem; }
+  .section-category { font-size: 1.5rem; margin-top: 3rem; padding-bottom: 0.4rem; border-bottom: 3px solid #333; }
+  .complexity { margin: 1.5rem 0; padding: 1.25rem; border-radius: 6px; }
+  .complexity-low { background: #e6f4ea; border: 1px solid #a3d9a5; }
+  .complexity-medium { background: #fff3e0; border: 1px solid #ffcc80; }
+  .complexity-high { background: #fce4ec; border: 1px solid #ef9a9a; }
+  .complexity h3 { margin-top: 0; }
+  .complexity p { margin: 0.4rem 0; }
+  .stars { font-size: 1.3rem; letter-spacing: 2px; }
+  .recommendation { margin-top: 0.75rem; padding: 0.75rem 1rem; background: #fff; border-radius: 4px; border: 1px solid #ef9a9a; }
+  .recommendation a { color: #c62828; font-weight: 600; }
+  .notes-section { margin-top: 3rem; }
+  .notes-section ul { margin: 0.5rem 0 0.5rem 1.25rem; }
+  .notes-section li { margin: 0.4rem 0; font-size: 0.9rem; color: #555; }
+  .toc { background: #f6f8fa; border: 1px solid #e5e5e5; border-radius: 6px; padding: 1rem 1.5rem; margin: 1.5rem 0; }
+  .toc h2 { margin-top: 0; border-bottom: none; font-size: 1.1rem; }
+  .toc ol { padding-left: 1.25rem; }
+  .toc li { margin: 0.3rem 0; font-size: 0.92rem; }
+  .toc ul { margin: 0.2rem 0 0.2rem 1.25rem; }
+  .toc a { color: #0969da; text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<h1>Theme Modifications</h1>
+<p>Theme: Dawn v15.2.0</p>
+<p class="intro">
+  This document lists every code modification found in your theme compared to the
+  original version. Use it to decide which modifications to keep when updating your
+  theme, and to copy the code across to the new version.
+</p>
+
+<div class="complexity complexity-low">
+  <h3>Modification complexity: <span class="stars">&#9733;&#9733;&#9734;&#9734;&#9734;</span> 2/5</h3>
+  <p>This theme has light modifications — some custom CSS added via the theme editor,
+  a couple of AI-generated sections, and one app integration. Most of these are
+  straightforward to carry over when updating your theme, and a store owner can
+  handle the migration with this guide.</p>
+</div>
+
+<div class="toc">
+<h2>Contents</h2>
+<ol>
+  <li><a href="#apps">Third-party App Integrations</a>
+    <ul>
+      <li><a href="#app-klaviyo">Klaviyo (email marketing)</a></li>
+    </ul>
+  </li>
+  <li><a href="#sections">Custom Sections</a>
+    <ul>
+      <li><a href="#sec-ai-faq">FAQ accordion (AI-generated)</a></li>
+      <li><a href="#sec-ai-banner">Promotional banner with countdown (AI-generated)</a></li>
+    </ul>
+  </li>
+  <li><a href="#editor-code">Custom Code via Theme Editor</a></li>
+  <li><a href="#mods">Code Modifications</a>
+    <ul>
+      <li><a href="#mod-css">Custom CSS overrides</a></li>
+    </ul>
+  </li>
+  <li><a href="#notes">Notes</a></li>
+</ol>
+</div>
+
+<!-- 1. THIRD-PARTY APPS -->
+
+<h2 class="section-category" id="apps">Third-party App Integrations</h2>
+<p class="description">These files were added automatically by Shopify apps, not by a developer.
+Most apps will reinstall their files automatically when you activate them on a new theme version.</p>
+
+<hr>
+<h3 id="app-klaviyo">Klaviyo (email marketing)</h3>
+<div class="description">
+  <p>Klaviyo powers your email sign-up forms and pop-ups. It adds a small JavaScript snippet to every page so it can track visitor behaviour and show the right pop-up at the right time.</p>
+</div>
+<ul class="app-list">
+  <li><code>snippets/klaviyo-onsite.liquid</code></li>
+</ul>
+
+<!-- 2. CUSTOM SECTIONS -->
+
+<h2 class="section-category" id="sections">Custom Sections</h2>
+<div class="description">
+  <p>New sections added to the theme that don't exist in the original. To migrate these
+  to a new theme, copy the file into the new theme's <code>sections/</code> folder.</p>
+</div>
+
+<hr>
+<h3 id="sec-ai-faq">FAQ accordion <span class="badge badge-ai">AI-generated</span></h3>
+<div class="description">
+  <p>A frequently-asked-questions section where each question collapses and expands when clicked. This was generated using Shopify's AI section builder and is used on the main FAQ page.</p>
+  <p>Each question/answer pair is added as a block in the theme editor, so the store owner can add, edit, or remove questions without touching code.</p>
+</div>
+<p class="description"><strong>Used on:</strong> page.faq.json</p>
+<details>
+  <summary>sections/ai-faq-accordion.liquid &mdash; full file (128 lines)</summary>
+  <pre><code>{%- doc -%}
+  @prompt An FAQ section with collapsible accordion items
+{%- enddoc -%}
+
+&lt;div class=&quot;faq-section section-{{ section.id }}&quot;&gt;
+  {% if section.settings.heading != blank %}
+    &lt;h2 class=&quot;faq-section__heading&quot;&gt;{{ section.settings.heading }}&lt;/h2&gt;
+  {% endif %}
+
+  {% for block in section.blocks %}
+    &lt;details class=&quot;faq-item&quot; {{ block.shopify_attributes }}&gt;
+      &lt;summary class=&quot;faq-item__question&quot;&gt;
+        {{ block.settings.question }}
+        &lt;span class=&quot;faq-item__icon&quot;&gt;+&lt;/span&gt;
+      &lt;/summary&gt;
+      &lt;div class=&quot;faq-item__answer&quot;&gt;
+        {{ block.settings.answer }}
+      &lt;/div&gt;
+    &lt;/details&gt;
+  {% endfor %}
+&lt;/div&gt;
+
+{% schema %}
+{
+  &quot;name&quot;: &quot;FAQ Accordion&quot;,
+  &quot;settings&quot;: [
+    { &quot;type&quot;: &quot;text&quot;, &quot;id&quot;: &quot;heading&quot;, &quot;label&quot;: &quot;Heading&quot;, &quot;default&quot;: &quot;Frequently Asked Questions&quot; }
+  ],
+  &quot;blocks&quot;: [
+    {
+      &quot;type&quot;: &quot;question&quot;,
+      &quot;name&quot;: &quot;Question&quot;,
+      &quot;settings&quot;: [
+        { &quot;type&quot;: &quot;text&quot;, &quot;id&quot;: &quot;question&quot;, &quot;label&quot;: &quot;Question&quot; },
+        { &quot;type&quot;: &quot;richtext&quot;, &quot;id&quot;: &quot;answer&quot;, &quot;label&quot;: &quot;Answer&quot; }
+      ]
+    }
+  ],
+  &quot;presets&quot;: [{ &quot;name&quot;: &quot;FAQ Accordion&quot; }]
+}
+{% endschema %}</code></pre>
+</details>
+
+<hr>
+<h3 id="sec-ai-banner">Promotional banner with countdown <span class="badge badge-ai">AI-generated</span></h3>
+<div class="description">
+  <p>A full-width promotional banner that includes a countdown timer. The store owner sets the end date in the theme editor, and the banner counts down the days, hours, minutes, and seconds until the promotion ends.</p>
+  <p>When the countdown reaches zero, the banner automatically hides itself so customers don't see an expired promotion.</p>
+</div>
+<p class="description"><strong>Used on:</strong> index.json (homepage)</p>
+<details>
+  <summary>sections/ai-promo-banner-countdown.liquid &mdash; full file (94 lines)</summary>
+  <pre><code>{%- doc -%}
+  @prompt A promotional banner with a live countdown timer
+{%- enddoc -%}
+
+&lt;div class=&quot;promo-banner section-{{ section.id }}&quot;
+     data-end-date=&quot;{{ section.settings.end_date }}&quot;&gt;
+  &lt;div class=&quot;promo-banner__content&quot;&gt;
+    &lt;h2&gt;{{ section.settings.heading }}&lt;/h2&gt;
+    &lt;p&gt;{{ section.settings.subheading }}&lt;/p&gt;
+    &lt;div class=&quot;promo-banner__timer&quot;&gt;
+      &lt;span class=&quot;timer-days&quot;&gt;00&lt;/span&gt;d
+      &lt;span class=&quot;timer-hours&quot;&gt;00&lt;/span&gt;h
+      &lt;span class=&quot;timer-minutes&quot;&gt;00&lt;/span&gt;m
+      &lt;span class=&quot;timer-seconds&quot;&gt;00&lt;/span&gt;s
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  // Countdown timer logic
+&lt;/script&gt;</code></pre>
+</details>
+
+<!-- 3. CUSTOM CODE VIA THEME EDITOR -->
+
+<h2 class="section-category" id="editor-code">Custom Code via Theme Editor</h2>
+<div class="description">
+  <p>Code entered through the theme editor's custom code blocks. This code lives inside
+  the theme settings, not in theme files, and will need to be re-entered after
+  updating your theme.</p>
+</div>
+
+<hr>
+<h3>Hide "Powered by Shopify" footer text</h3>
+<div class="description">
+  <p>A small piece of custom CSS added via the theme editor that hides the "Powered by Shopify" link in the footer. This is a very common change — almost every store does it.</p>
+</div>
+<details>
+  <summary>Custom CSS block &mdash; found in settings_data.json</summary>
+  <pre><code>.footer__content-bottom-right { display: none; }</code></pre>
+</details>
+
+<hr>
+<h3>Adjust product page spacing</h3>
+<div class="description">
+  <p>A few CSS rules that reduce the gap between the product image and the product title on product pages, making the layout feel tighter.</p>
+</div>
+<details>
+  <summary>Custom CSS block &mdash; found in settings_data.json</summary>
+  <pre><code>.product__info-container {
+  padding-top: 0;
+}
+
+.product__title h1 {
+  margin-top: 0.5rem;
+  line-height: 1.3;
+}</code></pre>
+</details>
+
+<!-- 4. CODE MODIFICATIONS -->
+
+<h2 class="section-category" id="mods">Code Modifications</h2>
+<div class="description">
+  <p>These are changes made directly to the theme's code files. Unlike custom sections
+  (which are standalone files you can copy), these modifications are woven into existing
+  theme files and need to be carefully re-applied to the new theme version.</p>
+</div>
+
+<hr>
+<h2 id="mod-css">Custom CSS overrides</h2>
+<div class="description">
+  <p>A handful of CSS changes were added to the end of the main stylesheet to adjust colours and font sizes across the store. These override the theme's default styling to better match the brand.</p>
+  <p>The changes include making the "Add to cart" button slightly taller, changing the announcement bar background colour to match the brand's navy blue, and increasing the body font size from 14px to 16px.</p>
+</div>
+
+<h4>Files changed</h4>
+<ul class="files-changed">
+  <li><code>assets/base.css</code> <span class="badge badge-modified">modified</span></li>
+</ul>
+
+<details>
+  <summary>assets/base.css &mdash; Lines 3847-3872 (appended CSS overrides)</summary>
+  <pre><code>/* Custom brand overrides */
+.announcement-bar {
+  background-color: #1a2744;
+  color: #ffffff;
+}
+
+.product-form__submit {
+  min-height: 52px;
+  font-size: 1rem;
+}
+
+body, .body {
+  font-size: 1rem;
+  line-height: 1.7;
+}</code></pre>
+</details>
+
+<!-- 5. NOTES -->
+
+<div class="notes-section">
+  <h2 class="section-category" id="notes">Notes</h2>
+  <ul>
+    <li><strong>Theme editor settings excluded:</strong> <code>config/settings_data.json</code>, all <code>templates/*.json</code> files, and the section group files were checked but intentionally left out. These are store settings that carry over automatically when you set up the new theme.</li>
+    <li><strong>Simple migration:</strong> This theme has very few code changes. The two AI-generated sections can be copied directly into the new theme's <code>sections/</code> folder. The CSS overrides in <code>base.css</code> can be appended to the new theme's stylesheet. The custom CSS blocks from the theme editor need to be re-entered manually.</li>
+  </ul>
+</div>
+
+</body>
+</html>
