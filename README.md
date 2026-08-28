@@ -29,15 +29,21 @@ Download and open them in your browser to see the format.
 
 Skills are a folder containing a `SKILL.md` file. This repo *is* that folder, so however you install it, keep the whole folder together — don't copy just the `.md` file out on its own.
 
-### Claude Desktop / claude.ai
+**Important:** there are two separate places skills can live, and they don't talk to each other. Pick based on where you'll actually run the audit:
 
-1. Download this repo as a ZIP: Code → Download ZIP
-2. In Claude Desktop, go to **Settings → Capabilities → Skills** and upload the ZIP directly (no need to unzip first)
+| You want to use it in… | Install method |
+|---|---|
+| Claude chat (Desktop app or claude.ai) | Account upload — see below |
+| Claude Code on your own machine | Filesystem install — see below |
 
-### Claude Code (CLI)
+Uploading the ZIP in the Desktop app makes the skill available to Claude in **chat conversations**, not in a local Claude Code session. If you want both, do both — they don't conflict.
+
+Since this skill reads theme folders off your hard drive, **Claude Code is the recommended way to run it.**
+
+### Claude Code (recommended)
 
 1. Download this repo as a ZIP (Code → Download ZIP) and extract it, or `git clone` it
-2. Copy the whole folder into your skills directory, renamed to just the skill name:
+2. Copy the whole folder into your skills directory:
 
 ```bash
 # Global install — available in all projects
@@ -49,7 +55,14 @@ mkdir -p .claude/skills
 cp -r shopify-theme-modifications .claude/skills/
 ```
 
-Either way you should end up with `~/.claude/skills/shopify-theme-modifications/SKILL.md` (or the `.claude/skills/...` project equivalent) — a folder, not a loose file.
+You should end up with `~/.claude/skills/shopify-theme-modifications/SKILL.md` (or the `.claude/skills/...` project equivalent) — a folder, not a loose file. Claude Code picks up new skills without a restart.
+
+### Claude chat (Desktop app / claude.ai)
+
+1. Download this repo as a ZIP: Code → Download ZIP
+2. In the Desktop app, go to **Customize → Skills** and upload the ZIP directly (no need to unzip first), or use the skills settings on claude.ai
+
+This also makes the skill available in Cowork and cloud sessions, which load the skills enabled on your account.
 
 ## Usage
 
@@ -58,7 +71,7 @@ Either way you should end up with `~/.claude/skills/shopify-theme-modifications/
 You need two folders:
 
 - **Modified theme** — download your live theme from Shopify (Online Store → Themes → Actions → Download theme file), then extract the ZIP
-- **Clean theme** — download the same theme and version from the Shopify Theme Store (or from wherever you originally purchased it), then extract the ZIP
+- **Clean theme** — obtain the same theme and version from the Shopify Theme Store or by emailing the theme developers, then extract the ZIP
 
 Put both folders in the same directory.
 
@@ -92,21 +105,18 @@ The skill embeds Shopify theme knowledge so it works without any Shopify plugins
 - How Shopify sections and snippets are reused across templates
 - How to group changes by feature rather than by file
 
-## Cost
-
-Each run analyzes ~200-250K tokens depending on theme size. Approximate cost per run:
-
-| Model | Cost per run |
-|---|---|
-| Claude Sonnet | ~$2-3 |
-| Claude Opus | ~$7-8 |
-
-The skill works best with Sonnet or above. It may not complete successfully on the free plan due to token limits.
-
 ## Requirements
 
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) (CLI, desktop app, or web app)
 - `git` installed on your machine (Claude will prompt you to install it if missing — it's needed for the file comparison)
+
+## Cost
+
+The skill works best with Sonnet or above. It may not complete successfully on the free plan due to token limits. 
+
+Personally, I use Claude Pro ($20/month) and have never hit the limit running this skill.
+
+Each run analyzes ~200-250K tokens depending on theme size.
 
 ## License
 
