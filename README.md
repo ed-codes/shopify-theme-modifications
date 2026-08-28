@@ -27,26 +27,29 @@ Download and open them in your browser to see the format.
 
 ## Install
 
-### Option 1: Global install (available in all projects)
+Skills are a folder containing a `SKILL.md` file. This repo *is* that folder, so however you install it, keep the whole folder together — don't copy just the `.md` file out on its own.
 
-1. Download this repo as a ZIP (Code → Download ZIP) and extract it
-2. Copy `shopify-theme-modifications.md` to your Claude skills folder:
+### Claude Desktop / claude.ai
+
+1. Download this repo as a ZIP: Code → Download ZIP
+2. In Claude Desktop, go to **Settings → Capabilities → Skills** and upload the ZIP directly (no need to unzip first)
+
+### Claude Code (CLI)
+
+1. Download this repo as a ZIP (Code → Download ZIP) and extract it, or `git clone` it
+2. Copy the whole folder into your skills directory, renamed to just the skill name:
 
 ```bash
-# Create the skills folder if it doesn't exist
+# Global install — available in all projects
 mkdir -p ~/.claude/skills
+cp -r shopify-theme-modifications ~/.claude/skills/
 
-# Copy the skill file
-cp shopify-theme-modifications.md ~/.claude/skills/
-```
-
-### Option 2: Project install (available only in one project)
-
-```bash
-# From your project directory
+# OR project install — available only in this project
 mkdir -p .claude/skills
-cp path/to/shopify-theme-modifications.md .claude/skills/
+cp -r shopify-theme-modifications .claude/skills/
 ```
+
+Either way you should end up with `~/.claude/skills/shopify-theme-modifications/SKILL.md` (or the `.claude/skills/...` project equivalent) — a folder, not a loose file.
 
 ## Usage
 
