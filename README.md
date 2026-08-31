@@ -27,42 +27,10 @@ Download and open them in your browser to see the format.
 
 ## Install
 
-Skills are a folder containing a `SKILL.md` file. This repo *is* that folder, so however you install it, keep the whole folder together — don't copy just the `.md` file out on its own.
-
-**Important:** there are two separate places skills can live, and they don't talk to each other. Pick based on where you'll actually run the audit:
-
-| You want to use it in… | Install method |
-|---|---|
-| Claude chat (Desktop app or claude.ai) | Account upload — see below |
-| Claude Code on your own machine | Filesystem install — see below |
-
-Uploading the ZIP in the Desktop app makes the skill available to Claude in **chat conversations**, not in a local Claude Code session. If you want both, do both — they don't conflict.
-
-Since this skill reads theme folders off your hard drive, **Claude Code is the recommended way to run it.**
-
-### Claude Code (recommended)
-
-1. Download this repo as a ZIP (Code → Download ZIP) and extract it, or `git clone` it
-2. Copy the whole folder into your skills directory:
-
-```bash
-# Global install — available in all projects
-mkdir -p ~/.claude/skills
-cp -r shopify-theme-modifications ~/.claude/skills/
-
-# OR project install — available only in this project
-mkdir -p .claude/skills
-cp -r shopify-theme-modifications .claude/skills/
-```
-
-You should end up with `~/.claude/skills/shopify-theme-modifications/SKILL.md` (or the `.claude/skills/...` project equivalent) — a folder, not a loose file. Claude Code picks up new skills without a restart.
-
 ### Claude chat (Desktop app / claude.ai)
 
 1. Download this repo as a ZIP: Code → Download ZIP
-2. In the Desktop app, go to **Customize → Skills** and upload the ZIP directly (no need to unzip first), or use the skills settings on claude.ai
-
-This also makes the skill available in Cowork and cloud sessions, which load the skills enabled on your account.
+2. In the Claude Desktop or claude.ai, go to **Customize → Skills** and upload the ZIP directly (no need to unzip first)
 
 ## Usage
 
@@ -73,7 +41,7 @@ You need two folders:
 - **Modified theme** — download your live theme from Shopify (Online Store → Themes → Actions → Download theme file), then extract the ZIP
 - **Clean theme** — obtain the same theme and version from the Shopify Theme Store or by emailing the theme developers, then extract the ZIP
 
-Put both folders in the same directory.
+Put both folders in the same parent folder.
 
 ### 2. Run the skill
 
@@ -93,7 +61,7 @@ Claude will analyze both folders and produce a `modifications.html` file next to
 
 ### 3. Open the report
 
-Open `modifications.html` in your browser. The report is a single self-contained file — no internet connection needed, no dependencies.
+Double click `modifications.html` to open it in your browser. The report is a single self-contained file — no internet connection needed, no dependencies.
 
 ## How it works
 
